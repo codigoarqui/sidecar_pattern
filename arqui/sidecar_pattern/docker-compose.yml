@@ -1,0 +1,18 @@
+services:
+  app:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./data:/shared
+      - ./app.js:/app/app.js
+    command: node app.js
+    ports:
+      - "3000:3000"
+
+  sidecar:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./data:/shared
+      - ./sidecar.js:/app/sidecar.js
+    command: node sidecar.js
